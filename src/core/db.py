@@ -12,8 +12,8 @@ class _Engine:
         self._engine = create_engine(
             settings.DB_URL,
             echo=False,  # 不打印SQL语句
-            pool_size=10,  # 空闲连接 上限（平时保持 10 条）
-            max_overflow=10,  # 高峰额外最多再开 10 条（峰值共 20 条）
+            pool_size=4,  # 空闲连接 上限（平时保持 4 条）
+            max_overflow=1,  # 高峰额外最多再开 1 条（峰值共 5 条）
             pool_timeout=5,  # 取连接等待 5s 失败就报错
             pool_recycle=1800,  # 回收重连
             pool_pre_ping=True,  # 避免拿到失效连接

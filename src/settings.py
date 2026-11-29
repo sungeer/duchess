@@ -4,7 +4,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from sqlalchemy.engine import URL
 
-VERSION = '26.1129.0914'
+VERSION = '26.1129.1316'
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 

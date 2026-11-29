@@ -1,3 +1,4 @@
+import os
 import sys
 
 from loguru import logger
@@ -35,7 +36,9 @@ def setup_logger():
             level='DEBUG',
         )
 
-    log_file = settings.LOG_DIR / 'duchess_{time:YYYY-MM-DD}.log'
+    pid = os.getpid()
+    # log_file = settings.LOG_DIR / 'duchess_{time:YYYY-MM-DD}.log'
+    log_file = settings.LOG_DIR / f'duchess_{{time:YYYY-MM-DD}}_{pid}.log'
 
     logger.add(
         log_file,

@@ -1,6 +1,6 @@
 # duchess
 
-*An api built with Starlette.*
+*An api built with Flask.*
 
 ## Installation
 

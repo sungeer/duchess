@@ -22,7 +22,7 @@ class _ClientHolder:
             ),
             limits=httpx2.Limits(
                 max_connections=100,
-                keepalive_expiry=0.0,
+                keepalive_expiry=None,
             ),
             verify=False,
         )

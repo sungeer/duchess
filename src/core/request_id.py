@@ -10,7 +10,7 @@ def register_request_id(app):
     def attach_request_id():
         request_id: str = uuid.uuid4().hex[:18]
         g.request_id = request_id
-        request_id_var.set(request_id)
+        g.request_id_token = request_id_var.set(request_id)
 
     @app.after_request
     def echo_request_id(response):
@@ -20,4 +20,6 @@ def register_request_id(app):
 
     @app.teardown_request
     def clear_request_id(exc):
-        request_id_var.set(None)
+        token = g.pop('request_id_token', None)
+        if token is not None:
+            request_id_var.reset(token)
